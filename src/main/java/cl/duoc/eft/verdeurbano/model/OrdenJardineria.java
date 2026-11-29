@@ -1,0 +1,53 @@
+package cl.duoc.eft.verdeurbano.model;
+
+public abstract class OrdenJardineria implements Resumible {
+    // Creamos los atributos comunes entregados por el enunciado.
+    // codigo, descripcion, cantidad de visitas, estado y referencia a Solicitante
+    private final String codigo;
+    private String descripcion;
+    private int cantVisitas; // cantidad de visitas
+    private Estado estado;
+    private final Solicitante solicitante;
+
+    public OrdenJardineria(String codigo, String descripcion, int cantVisitas, Estado estado, Solicitante solicitante) {
+        this.codigo = codigo;
+        this.descripcion = descripcion;
+        this.cantVisitas = cantVisitas;
+        this.estado = estado;
+        this.solicitante = solicitante;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public int getCantVisitas() {
+        return cantVisitas;
+    }
+
+    public void setCantVisitas(int cantVisitas) {
+        this.cantVisitas = cantVisitas;
+    }
+
+    public Estado getEstado() {
+        return estado;
+    }
+
+    public void setEstado(Estado estado) {
+        this.estado = estado;
+    }
+
+    public Solicitante getSolicitante() {
+        return solicitante;
+    }
+
+    public abstract double calcularValor();
+}
