@@ -9,12 +9,12 @@ public abstract class OrdenJardineria implements Resumible {
     private Estado estado;
     private final Solicitante solicitante;
 
-    public OrdenJardineria(String codigo, String descripcion, int cantVisitas, Estado estado, Solicitante solicitante) {
+    public OrdenJardineria(String codigo, String descripcion, int cantVisitas, Solicitante solicitante) {
         this.codigo = codigo;
         this.descripcion = descripcion;
         this.cantVisitas = cantVisitas;
-        this.estado = estado;
         this.solicitante = solicitante;
+        this.estado = Estado.PENDIENTE;
     }
 
     public String getCodigo() {
