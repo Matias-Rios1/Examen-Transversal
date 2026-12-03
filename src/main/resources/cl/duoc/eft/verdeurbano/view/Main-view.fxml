@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="980.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="cl.duoc.eft.verdeurbano.controller.MainController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="980.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.eft.verdeurbano.controller.MainController">
     <opaqueInsets>
         <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
     </opaqueInsets>
@@ -186,5 +186,5 @@
             </HBox>
         </VBox>
     </HBox>
-    <Label prefHeight="18.0" prefWidth="1081.0" />
+    <Label fx:id="lblMensaje" prefHeight="18.0" prefWidth="1081.0" />
 </VBox>

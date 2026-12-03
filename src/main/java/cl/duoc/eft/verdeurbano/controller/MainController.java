@@ -26,6 +26,8 @@ public class MainController {
     public Button btnEdit;
     public Button btnEliminar;
 
+    // labels
+    public Label lblMensaje;
 
     public void onTipo(ActionEvent actionEvent) {
 
