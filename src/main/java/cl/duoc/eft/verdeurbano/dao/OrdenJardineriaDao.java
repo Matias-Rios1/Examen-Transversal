@@ -18,9 +18,5 @@ public interface OrdenJardineriaDao {
 
     void RegistrarSolicitante(Solicitante solicitante)throws PersistenciaException;
 
-    void listarSolicitantes() throws PersistenciaException;
-
-
-
-
+    List<Solicitante> listarSolicitante() throws PersistenciaException;
 }
