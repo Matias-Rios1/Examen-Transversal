@@ -89,6 +89,18 @@ public class MySqlDao implements OrdenJardineriaDao{
 
     @Override
     public void RegistrarSolicitante(Solicitante solicitante) throws PersistenciaException {
+        String sql = "INSERT INTO solicitante (codigo_solicitante, nombre, correo)\n" +
+                     "VALUES(?,?,?);";
+        try(Connection cn = ConexionBD.conexion();
+            PreparedStatement ps =cn.prepareStatement(sql)){
+            ps.setString(1,solicitante.getCodigo());
+            ps.setString(2,solicitante.getNombre());
+            ps.setString(3, solicitante.getCorreo());
+
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaException("Error al registrar solicitante:"+e.getMessage(),e);
+        }
 
     }
 
