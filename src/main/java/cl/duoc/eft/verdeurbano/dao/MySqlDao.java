@@ -89,10 +89,13 @@ public class MySqlDao implements OrdenJardineriaDao{
 
     @Override
     public void RegistrarSolicitante(Solicitante solicitante) throws PersistenciaException {
+
         String sql = "INSERT INTO solicitante (codigo_solicitante, nombre, correo)\n" +
                      "VALUES(?,?,?);";
+
         try(Connection cn = ConexionBD.conexion();
             PreparedStatement ps =cn.prepareStatement(sql)){
+
             ps.setString(1,solicitante.getCodigo());
             ps.setString(2,solicitante.getNombre());
             ps.setString(3, solicitante.getCorreo());
@@ -105,7 +108,24 @@ public class MySqlDao implements OrdenJardineriaDao{
     }
 
     @Override
-    public void listarSolicitantes() throws PersistenciaException {
+    public List<Solicitante> listarSolicitante() throws PersistenciaException {
+        List<Solicitante> lista = new ArrayList<>();
 
+        String sql = "SELECT codigo_solicitante, nombre, correo FROM solicitante";
+
+        try (Connection cn = ConexionBD.conexion();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                lista.add(new Solicitante(
+                        rs.getString("CODIGO"),
+                        rs.getString("NOMBRE"),
+                        rs.getString("CORREO")));
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudieron cargar los solicitantes", e);
+        }
+        return lista;
     }
 }
