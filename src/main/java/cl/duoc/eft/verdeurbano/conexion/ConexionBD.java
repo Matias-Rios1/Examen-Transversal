@@ -7,7 +7,7 @@ public class ConexionBD {
     private static final String USUARIO = "alumno_java";
     private static final String CLAVE = "duoc2026";
 
-    public Connection conexion() throws SQLException{
+    public static Connection conexion() throws SQLException{
         return DriverManager.getConnection(URL, USUARIO, CLAVE);
     }
 }
