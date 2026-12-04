@@ -1,5 +1,6 @@
 package cl.duoc.eft.verdeurbano.controller;
 
+import cl.duoc.eft.verdeurbano.dao.PersistenciaException;
 import cl.duoc.eft.verdeurbano.model.Estado;
 import cl.duoc.eft.verdeurbano.model.OrdenJardineria;
 import cl.duoc.eft.verdeurbano.model.Poda;
@@ -101,6 +102,30 @@ public class MainController {
     public void onEliminar(ActionEvent actionEvent) {
 
     }
+    private void cargarTabla() {
+        if (!hayDao()) {
+            tabla.getItems().clear();
+            return;
+        }
+        try {
+            tabla.setItems(FXCollections.observableArrayList(dao.obtenerTodos()));
+        } catch (PersistenciaException e) {
+            tabla.getItems().clear();
+            mostrarError("Error al leer la información: " + e.getMessage());
+        }
+    }
+    private void mostrarError(String mensaje) {
+        mostrarMensaje(mensaje);
+    }
+    private void mostrarMensaje(String mensaje) {
+        lblMensaje.setText(mensaje);
+    }
+    private boolean hayDao() {
+        if (dao == null) {
+            mostrarError("Aún no hay una implementación de MascotaDAO asignada en MainController.");
+            return false;
+        }
+        return true;
 
     private void actualizarTipo() {
         boolean esPoda = Poda.TIPO.equals(cbTipo.getValue());
