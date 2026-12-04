@@ -5,7 +5,7 @@ Segun el enunciado, esta clase debe de extender de OrdenJardineria y tener dos a
 plantas como int y altura como string.
  */
 public final class Poda extends OrdenJardineria{
-    private static final String TIPO = "Poda";
+    public static final String TIPO = "Poda";
     private static final int MIN_PLANTAS = 1;
     private static final int MAX_PLANTAS = 500; // con esto podemos hacer mas facil los limites de plantas y podemos modificarlo en caso de que se use en varios parametros
 
@@ -60,5 +60,10 @@ public final class Poda extends OrdenJardineria{
                 plantas + " Plantas" +
                 "Altura: " + altura +
                 getCantVisitas() + " Cantidad de visitas";
+    }
+
+    @Override
+    public String getTipo() {
+        return "Poda";
     }
 }
