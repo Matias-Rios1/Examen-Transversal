@@ -1,6 +1,11 @@
 package cl.duoc.eft.verdeurbano.model;
 
 public abstract class OrdenJardineria implements Resumible {
+    // Tomamos los valores del enum y los transformamos a minusculas para poder ocuparlos sin problema en el codigo
+    public static final String PENDIENTE = "pendiente";
+    public static final String EN_PROCESO = "en proceso";
+    public static final String FINALIZADA = "finalizada";
+
     // Creamos los atributos comunes entregados por el enunciado.
     // codigo, descripcion, cantidad de visitas, estado y referencia a Solicitante
     private final String codigo;
@@ -50,4 +55,6 @@ public abstract class OrdenJardineria implements Resumible {
     }
 
     public abstract double calcularValor();
+
+    public abstract String getTipo();
 }
