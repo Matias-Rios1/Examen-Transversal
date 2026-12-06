@@ -3,14 +3,26 @@ package cl.duoc.eft.verdeurbano.dao;
 import cl.duoc.eft.verdeurbano.conexion.ConexionBD;
 import cl.duoc.eft.verdeurbano.model.*;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class MySqlDao implements OrdenJardineriaDao{
+    private String estadoTextobd(Estado estado){
+        if(estado ==Estado.PENDIENTE){
+            return "pendiente";
+        }else if (estado == Estado.EN_PROCESO){
+            return "en proceso";
+
+        }else{
+            return "finalizada";
+        }
+    }
+
+    private Estado textoBdEstado(String texto){
+        String normalizado = texto.trim().toUpperCase().replace(" ","_");
+        return Estado.valueOf(normalizado);
+    }
     @Override
     public List<OrdenJardineria> listar() throws PersistenciaException {
         List<OrdenJardineria> lista = new ArrayList<>();
@@ -59,10 +71,7 @@ public class MySqlDao implements OrdenJardineriaDao{
                 } else {
                     throw new PersistenciaException("Tipo de orden desconocida en el sistema: " + tipo);
                 }
-
-                String estadoBD = rs.getString("estado").trim().toUpperCase().replace(" ", "_");
-                orden.setEstado(Estado.valueOf(estadoBD));
-
+                orden.setEstado(textoBdEstado(rs.getString("estado")));
                 lista.add(orden);
             }
         } catch (SQLException e) {
@@ -74,35 +83,128 @@ public class MySqlDao implements OrdenJardineriaDao{
 
     @Override
     public void Registrar(OrdenJardineria item) throws PersistenciaException {
+        String sql= "INSERT INTO orden_jardineria\n" +
+                    "(codigo, id_tipo, descripcion, cant_visitas, estado, codigo_solicitante, plantas, altura, sistema, sector)\n" +
+                    "VALUES(?,?,?,?,?,?,?,?,?,?);";
+        try (Connection cn = ConexionBD.conexion();
+             PreparedStatement ps =cn.prepareStatement(sql)){
 
+            ps.setString(1,item.getCodigo());
+            ps.setString(3, item.getDescripcion());
+            ps.setInt(4, item.getCantVisitas());
+            ps.setString(5, item.getEstado().name());
+            ps.setString(6, item.getSolicitante().getCodigo());
+
+            if(item instanceof Poda p){
+                ps.setInt(2,1);
+                ps.setInt(7,p.getPlantas());
+                ps.setString(8, p.getAltura());
+                ps.setNull(9, Types.VARCHAR);
+                ps.setNull(10,Types.VARCHAR);
+            } else if (item instanceof Riego r) {
+                ps.setInt(2,2);
+                ps.setNull(7,Types.INTEGER);
+                ps.setNull(8,Types.VARCHAR);
+                ps.setString(9,r.getSistema());
+                ps.setString(10, r.getSector());
+
+            }else{
+                throw new PersistenciaException("tipo  de orden erronea");
+            }
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaException("Error al registrar orden"+e.getMessage(),e);
+        }
     }
 
     @Override
     public void Editar(OrdenJardineria item) throws PersistenciaException {
+        if(item==null){
+            throw new PersistenciaException("La orden a editar no debe ser nula");
+        }
+        if(item.getEstado()==Estado.FINALIZADA){
+            throw new PersistenciaException("No puede una orden ya finalizada ");
+
+        }
+        String sql= "UPDATE orden_jardineria\n" +
+                    "SEt id_tipo=?, descripcion=?, cant_visitas=?, estado=?,\n" +
+                    "    codigo_solicitante=?, plantas=?, altura=?, sistema=?,sector=?\n" +
+                    "WHERE codigo= ?;";
+        try (Connection cn = ConexionBD.conexion();
+             PreparedStatement ps = cn.prepareStatement(sql)){
+             ps.setString(2,item.getDescripcion());
+             ps.setInt(3, item.getCantVisitas());
+             ps.setString(4, item.getEstado().name());
+             ps.setString(5, item.getSolicitante().getCodigo());
+
+             if (item instanceof Poda p){
+                 ps.setInt(1,1);
+                 ps.setInt(6, p.getPlantas());
+                 ps.setString(7, p.getAltura());
+                 ps.setNull(8, Types.VARCHAR);
+                 ps.setNull(9, Types.VARCHAR);
+             }else if (item instanceof Riego r){
+                 ps.setInt(1,2);
+                 ps.setNull(6, Types.INTEGER);
+                 ps.setNull(7, Types.VARCHAR);
+                 ps.setString(8, r.getSistema());
+                 ps.setString(9, r.getSector());
+
+             }else{
+                 throw new PersistenciaException("");
+             }
+             ps.setString(10,item.getCodigo());
+             int filas = ps.executeUpdate();
+             if (filas ==0){
+                 throw new PersistenciaException("No se encontro ningun orden"+ item.getCodigo());
+
+             }
+        }catch (SQLException e){
+            throw new PersistenciaException("Error al editas la orden" +e.getMessage());
+        }
 
     }
 
     @Override
-    public void Eliminar(OrdenJardineria codigo) throws PersistenciaException {
+    public void Eliminar(OrdenJardineria orden) throws PersistenciaException {
+        if(orden==null){
+            throw new PersistenciaException("La orden no debe ser nula");
+        }
+        if(orden.getEstado()==Estado.FINALIZADA){
+            throw new PersistenciaException("No se puede eliminar una orden ya finalizada");
+        }
+        String sql="DELETE FROM orden_jardineria WHERE codigo=?";
+
+        try(Connection cn=ConexionBD.conexion();
+            PreparedStatement ps = cn.prepareStatement(sql)){
+
+            ps.setString(1, orden.getCodigo());
+
+            int filas= ps.executeUpdate();
+            if(filas==0){
+                throw new PersistenciaException("No se encontro ninguna orden con codigo"+ orden.getCodigo());
+            }
+        }catch (SQLException e){
+            throw new PersistenciaException("Error al aliminar la orden"+ e.getMessage(),e);
+        }
 
     }
 
     @Override
     public void RegistrarSolicitante(Solicitante solicitante) throws PersistenciaException {
-
         String sql = "INSERT INTO solicitante (codigo_solicitante, nombre, correo)\n" +
-                     "VALUES(?,?,?);";
+                "VALUES(?,?,?);";
 
-        try(Connection cn = ConexionBD.conexion();
-            PreparedStatement ps =cn.prepareStatement(sql)){
+        try (Connection cn = ConexionBD.conexion();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
 
-            ps.setString(1,solicitante.getCodigo());
-            ps.setString(2,solicitante.getNombre());
+            ps.setString(1, solicitante.getCodigo());
+            ps.setString(2, solicitante.getNombre());
             ps.setString(3, solicitante.getCorreo());
 
             ps.executeUpdate();
-        }catch (SQLException e){
-            throw new PersistenciaException("Error al registrar solicitante:"+e.getMessage(),e);
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al registrar solicitante: " + e.getMessage(), e);
         }
 
     }
@@ -119,7 +221,7 @@ public class MySqlDao implements OrdenJardineriaDao{
 
             while (rs.next()) {
                 lista.add(new Solicitante(
-                        rs.getString("CODIGO"),
+                        rs.getString("codigo_solicitante"),
                         rs.getString("NOMBRE"),
                         rs.getString("CORREO")));
             }
@@ -127,5 +229,10 @@ public class MySqlDao implements OrdenJardineriaDao{
             throw new PersistenciaException("No se pudieron cargar los solicitantes", e);
         }
         return lista;
+    }
+
+    @Override
+    public void avanzarEstado(OrdenJardineria orden) throws PersistenciaException {
+
     }
 }
