@@ -12,11 +12,13 @@ public interface OrdenJardineriaDao {
 
     void Editar(OrdenJardineria item) throws PersistenciaException;
 
-    void Eliminar(OrdenJardineria codigo) throws PersistenciaException ;
+    void Eliminar(OrdenJardineria orden) throws PersistenciaException ;
 
     //Declaracion metodos de Solicitante
 
     void RegistrarSolicitante(Solicitante solicitante)throws PersistenciaException;
 
     List<Solicitante> listarSolicitante() throws PersistenciaException;
+
+    void avanzarEstado(OrdenJardineria orden) throws PersistenciaException;
 }
