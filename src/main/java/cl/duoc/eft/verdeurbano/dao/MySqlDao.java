@@ -233,6 +233,36 @@ public class MySqlDao implements OrdenJardineriaDao{
 
     @Override
     public void avanzarEstado(OrdenJardineria orden) throws PersistenciaException {
+        if(orden==null){
+            throw new PersistenciaException("Debe seleccionar una orden para avanzar su estado");
+        }
+        Estado estadoActual=orden.getEstado();
+        Estado nuevoEstado;
+        if (estadoActual == Estado.PENDIENTE) {
+            nuevoEstado = Estado.EN_PROCESO;
+        } else if (estadoActual == Estado.EN_PROCESO) {
+            nuevoEstado = Estado.FINALIZADA;
+        } else {
+            throw new PersistenciaException("La orden ya se encuentra finalizada y no puede avanzar de estado");
+        }
 
+        String sql = "UPDATE orden_jardineria SET estado = ? WHERE codigo = ?;";
+
+        try (Connection cn = ConexionBD.conexion();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+
+            ps.setString(1, estadoTextobd(nuevoEstado));
+            ps.setString(2, orden.getCodigo());
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se encontró ninguna orden con código " + orden.getCodigo());
+            }
+
+            orden.setEstado(nuevoEstado);
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al avanzar el estado de la orden " + e.getMessage(), e);
+        }
     }
-}
+    }
+
