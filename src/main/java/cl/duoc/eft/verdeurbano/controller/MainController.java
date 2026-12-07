@@ -1,16 +1,14 @@
 package cl.duoc.eft.verdeurbano.controller;
 
-import cl.duoc.eft.verdeurbano.dao.MySqlDao;
-import cl.duoc.eft.verdeurbano.dao.OrdenJardineriaDao;
-import cl.duoc.eft.verdeurbano.dao.PersistenciaException;
-import cl.duoc.eft.verdeurbano.model.*;
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+import cl.duoc.eft.verdeurbano.model.*;
+import cl.duoc.eft.verdeurbano.dao.*;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
+import javafx.beans.property.*;
 import javafx.scene.control.*;
+import javafx.fxml.FXML;
 
+import java.text.NumberFormat;
 import java.util.Locale;
 
 public class MainController {
@@ -26,7 +24,7 @@ public class MainController {
     // ComboBoxes
     public ComboBox<Solicitante> cbSolicitante;
     public ComboBox<String> cbTipo;
-    public ComboBox<String> cbEstado;
+    public ComboBox<Estado> cbEstado;
     public ComboBox<String> cbAltura;
     public ComboBox<String> cbSistema;
     public ComboBox<String> cbSector;
@@ -40,6 +38,7 @@ public class MainController {
     public Button btnCancelar;
     public Button btnEdit;
     public Button btnEliminar;
+    public Button btnEstado;
 
     // Tabla
     public TableView<OrdenJardineria> tvTabla;
@@ -50,6 +49,8 @@ public class MainController {
     public TableColumn<OrdenJardineria, String> colDesc;
     public TableColumn<OrdenJardineria, Integer> colVisitas;
     public TableColumn<OrdenJardineria, Estado> colEstado;
+    public TableColumn<OrdenJardineria, String> colCodeSoli;
+    public TableColumn<OrdenJardineria, String> colValor;
     public TableColumn<OrdenJardineria, String> colPlantas;
     public TableColumn<OrdenJardineria, String> colAltura;
     public TableColumn<OrdenJardineria, String> colSistema;
@@ -67,7 +68,7 @@ public class MainController {
     public void initialize() {
         cbTipo.setItems(FXCollections.observableArrayList(Poda.TIPO, Riego.TIPO));
         cbSolicitante.valueProperty().addListener((obs, a, b) -> actualizarBotonRegistrar());
-        cbEstado.setItems(FXCollections.observableArrayList(OrdenJardineria.PENDIENTE, OrdenJardineria.EN_PROCESO, OrdenJardineria.FINALIZADA));
+        cbEstado.setItems(FXCollections.observableArrayList(Estado.values()));
         cbAltura.setItems(FXCollections.observableArrayList("baja", "alta"));
         cbSistema.setItems(FXCollections.observableArrayList("goteo", "aspersion"));
         cbSector.setItems(FXCollections.observableArrayList("interior", "exterior"));
@@ -83,6 +84,13 @@ public class MainController {
         colDesc.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getDescripcion()));
         colVisitas.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCantVisitas()));
         colEstado.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getEstado()));
+        colCodeSoli.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getSolicitante().getCodigo()));
+
+        colValor.setCellValueFactory(c -> {
+            double valor = c.getValue().calcularValor();
+            String formato = NumberFormat.getCurrencyInstance(LOCALE_CL).format(valor);
+            return new SimpleObjectProperty<>(formato);
+        });
 
         colPlantas.setCellValueFactory(c -> {
             OrdenJardineria o = c.getValue();
@@ -103,6 +111,8 @@ public class MainController {
 
         tvTabla.setPlaceholder(new Label("No hay ordenes de jardineria para mostrar"));
 
+        cbEstado.setDisable(true);
+
         limpiarFormulario();
         cargarTabla();
     }
@@ -113,7 +123,22 @@ public class MainController {
     }
 
     public void onRegistrar(ActionEvent actionEvent) {
+        try {
+            Solicitante solicitante = obtenerSolicitante();
+            OrdenJardineria nueva = crearOrden(solicitante);
 
+            if (cbSolicitante.getValue() == null) {
+                dao.RegistrarSolicitante(solicitante);
+            }
+            dao.Registrar(nueva);
+
+            mostrarMensaje("Solicitud registrada correctamente.");
+            limpiarFormulario();
+            cargarTabla();
+
+        } catch (IllegalArgumentException | PersistenciaException e) {
+            mostrarMensaje(e.getMessage());
+        }
     }
 
     public void onCancelar(ActionEvent actionEvent) {
@@ -126,6 +151,67 @@ public class MainController {
 
     public void onEliminar(ActionEvent actionEvent) {
 
+    }
+
+    @FXML
+    public void onEstado(ActionEvent actionEvent) {
+        OrdenJardineria orden = tvTabla.getSelectionModel().getSelectedItem();
+        if (orden == null) {
+            mostrarMensaje("Seleccione una solicitud.");
+            return;
+        }
+        if (orden.getEstado() == Estado.FINALIZADA) {
+            mostrarMensaje("Una solicitud finalizada no puede modificarse.");
+            return;
+        }
+        if (orden.getEstado() == Estado.PENDIENTE) {
+            orden.setEstado(Estado.EN_PROCESO);
+        } else {
+            orden.setEstado(Estado.FINALIZADA);
+        }
+        tvTabla.refresh();
+    }
+
+    private Solicitante obtenerSolicitante() {
+        if (cbSolicitante.getValue() != null) {
+            return cbSolicitante.getValue();
+        }
+        return new Solicitante(
+                obligatorio(txtCodeSoli.getText(), "Ingrese el código del solicitante."),
+                obligatorio(txtNameSoli.getText(), "Ingrese el nombre del solicitante."),
+                obligatorio(txtMailSoli.getText(), "Ingrese el correo del solicitante."));
+    }
+
+    private OrdenJardineria crearOrden(Solicitante soli) {
+        String codigo = obligatorio(txtCode.getText(), "Ingrese el código de la orden.");
+        String descripcion = obligatorio(txtDesc.getText(), "Ingrese la descripción.");
+        int visitas = leerEntero(txtVisitas.getText(), "La cantidad de visitas debe ser un número.");
+        String tipo = obligatorio(cbTipo.getValue(), "Seleccione un tipo de jardín.");
+
+        if (Poda.TIPO.equals(tipo)) {
+            int plantas = leerEntero(txtPlantas.getText(), "La cantidad de plantas debe ser un número.");
+            String altura = obligatorio(cbAltura.getValue(), "Seleccione la altura.");
+            return new Poda(codigo, descripcion, visitas, soli, plantas, altura);
+        }
+
+        String sistema = obligatorio(cbSistema.getValue(), "Seleccione el sistema de riego.");
+        String sector = obligatorio(cbSector.getValue(), "Seleccione el sector.");
+        return new Riego(codigo, descripcion, visitas, soli, sistema, sector);
+    }
+
+    private String obligatorio(String valor, String mensaje) {
+        if (valor == null || valor.trim().isEmpty()) {
+            throw new IllegalArgumentException(mensaje);
+        }
+        return valor.trim();
+    }
+
+    private int leerEntero(String texto, String mensaje) {
+        try {
+            return Integer.parseInt(texto.trim());
+        } catch (NullPointerException | NumberFormatException e) {
+            throw new IllegalArgumentException(mensaje);
+        }
     }
 
     private void limpiarFormulario() {
@@ -142,7 +228,7 @@ public class MainController {
         txtDesc.clear();
         txtVisitas.clear();
         cbTipo.setValue(null);
-        cbEstado.setValue(null);
+        cbEstado.setValue(Estado.PENDIENTE);
         txtPlantas.clear();
         cbAltura.setValue(null);
         cbSistema.setValue(null);
@@ -211,4 +297,5 @@ public class MainController {
         cbSistema.setDisable(!esRiego);
         cbSector.setDisable(!esRiego);
     }
+
 }

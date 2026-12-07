@@ -95,13 +95,13 @@ public class MySqlDao implements OrdenJardineriaDao{
             ps.setString(5, item.getEstado().name());
             ps.setString(6, item.getSolicitante().getCodigo());
 
-            if(item instanceof Poda ){
+            if(item instanceof Poda){
                 ps.setInt(2,1);
                 ps.setInt(7,((Poda) item).getPlantas());
                 ps.setString(8, ((Poda) item).getAltura());
                 ps.setNull(9, Types.VARCHAR);
                 ps.setNull(10,Types.VARCHAR);
-            } else if (item instanceof Riego ) {
+            } else if (item instanceof Riego) {
                 ps.setInt(2,2);
                 ps.setNull(7,Types.INTEGER);
                 ps.setNull(8,Types.VARCHAR);
@@ -137,13 +137,13 @@ public class MySqlDao implements OrdenJardineriaDao{
              ps.setString(4, item.getEstado().name());
              ps.setString(5, item.getSolicitante().getCodigo());
 
-             if (item instanceof Poda ){
+             if (item instanceof Poda){
                  ps.setInt(1,1);
                  ps.setInt(6, ((Poda) item).getPlantas());
                  ps.setString(7, ((Poda) item).getAltura());
                  ps.setNull(8, Types.VARCHAR);
                  ps.setNull(9, Types.VARCHAR);
-             }else if (item instanceof Riego ){
+             }else if (item instanceof Riego){
                  ps.setInt(1,2);
                  ps.setNull(6, Types.INTEGER);
                  ps.setNull(7, Types.VARCHAR);
