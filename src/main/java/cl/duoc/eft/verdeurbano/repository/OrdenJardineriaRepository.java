@@ -45,5 +45,40 @@ public class OrdenJardineriaRepository {
     public List<Solicitante> listarSolicitantes() throws PersistenciaException {
         return dao.listarSolicitante();
     }
+    public OrdenJardineria buscar(String codigo) throws PersistenciaException {
+        if (codigo == null || codigo.trim().isEmpty()) {
+            return null;
+        }
+        for (OrdenJardineria orden : dao.listar()) {
+            if (orden.getCodigo().equalsIgnoreCase(codigo.trim())) {
+                return orden;
+            }
+        }
+        return null;
+    }
+
+
+    public List<OrdenJardineria> buscar(String texto, String tipo) throws PersistenciaException {
+        List<OrdenJardineria> filtradas = new ArrayList<>();
+        String criterio = (texto == null) ? "" : texto.trim().toLowerCase();
+        String tipoFiltro = (tipo == null) ? "Todos" : tipo.trim();
+
+        for (OrdenJardineria orden : dao.listar()) {
+            boolean coincideTipo = tipoFiltro.equalsIgnoreCase("Todos")
+                    || (tipoFiltro.equalsIgnoreCase("Poda") && orden instanceof Poda)
+                    || (tipoFiltro.equalsIgnoreCase("Riego") && orden instanceof Riego);
+
+            boolean coincideTexto = criterio.isEmpty()
+                    || orden.getCodigo().toLowerCase().contains(criterio)
+                    || orden.getDescripcion().toLowerCase().contains(criterio)
+                    || orden.getSolicitante().getCodigo().toLowerCase().contains(criterio)
+                    || orden.getSolicitante().getNombre().toLowerCase().contains(criterio);
+
+            if (coincideTipo && coincideTexto) {
+                filtradas.add(orden);
+            }
+        }
+        return filtradas;
+    }
 
 }
