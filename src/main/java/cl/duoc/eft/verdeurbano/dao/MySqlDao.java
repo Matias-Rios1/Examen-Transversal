@@ -95,18 +95,18 @@ public class MySqlDao implements OrdenJardineriaDao{
             ps.setString(5, item.getEstado().name());
             ps.setString(6, item.getSolicitante().getCodigo());
 
-            if(item instanceof Poda p){
+            if(item instanceof Poda ){
                 ps.setInt(2,1);
-                ps.setInt(7,p.getPlantas());
-                ps.setString(8, p.getAltura());
+                ps.setInt(7,((Poda) item).getPlantas());
+                ps.setString(8, ((Poda) item).getAltura());
                 ps.setNull(9, Types.VARCHAR);
                 ps.setNull(10,Types.VARCHAR);
-            } else if (item instanceof Riego r) {
+            } else if (item instanceof Riego ) {
                 ps.setInt(2,2);
                 ps.setNull(7,Types.INTEGER);
                 ps.setNull(8,Types.VARCHAR);
-                ps.setString(9,r.getSistema());
-                ps.setString(10, r.getSector());
+                ps.setString(9,((Riego) item).getSistema());
+                ps.setString(10, ((Riego) item).getSector());
 
             }else{
                 throw new PersistenciaException("tipo  de orden erronea");
@@ -137,18 +137,18 @@ public class MySqlDao implements OrdenJardineriaDao{
              ps.setString(4, item.getEstado().name());
              ps.setString(5, item.getSolicitante().getCodigo());
 
-             if (item instanceof Poda p){
+             if (item instanceof Poda ){
                  ps.setInt(1,1);
-                 ps.setInt(6, p.getPlantas());
-                 ps.setString(7, p.getAltura());
+                 ps.setInt(6, ((Poda) item).getPlantas());
+                 ps.setString(7, ((Poda) item).getAltura());
                  ps.setNull(8, Types.VARCHAR);
                  ps.setNull(9, Types.VARCHAR);
-             }else if (item instanceof Riego r){
+             }else if (item instanceof Riego ){
                  ps.setInt(1,2);
                  ps.setNull(6, Types.INTEGER);
                  ps.setNull(7, Types.VARCHAR);
-                 ps.setString(8, r.getSistema());
-                 ps.setString(9, r.getSector());
+                 ps.setString(8, ((Riego) item).getSistema());
+                 ps.setString(9, ((Riego) item).getSector());
 
              }else{
                  throw new PersistenciaException("");
