@@ -38,6 +38,7 @@ public class MainController {
     public Button btnCancelar;
     public Button btnEdit;
     public Button btnEliminar;
+    public Button btnEstado;
 
     // Tabla
     public TableView<OrdenJardineria> tvTabla;
@@ -153,7 +154,7 @@ public class MainController {
     }
 
     @FXML
-    public void onAvanzarEstado(ActionEvent actionEvent) {
+    public void onEstado(ActionEvent actionEvent) {
         OrdenJardineria orden = tvTabla.getSelectionModel().getSelectedItem();
         if (orden == null) {
             mostrarMensaje("Seleccione una solicitud.");
@@ -296,4 +297,5 @@ public class MainController {
         cbSistema.setDisable(!esRiego);
         cbSector.setDisable(!esRiego);
     }
+
 }
