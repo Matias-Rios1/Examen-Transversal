@@ -20,6 +20,7 @@ public class MainController {
     public TextField txtCodeSoli;
     public TextField txtNameSoli;
     public TextField txtMailSoli;
+    public TextField txtBuscar;
 
     // ComboBoxes
     public ComboBox<Solicitante> cbSolicitante;
@@ -28,6 +29,7 @@ public class MainController {
     public ComboBox<String> cbAltura;
     public ComboBox<String> cbSistema;
     public ComboBox<String> cbSector;
+    public ComboBox<String> cbFiltroTipo;
 
     // TitledPanes
     public TitledPane panePoda;
@@ -72,12 +74,15 @@ public class MainController {
         cbAltura.setItems(FXCollections.observableArrayList("baja", "alta"));
         cbSistema.setItems(FXCollections.observableArrayList("goteo", "aspersion"));
         cbSector.setItems(FXCollections.observableArrayList("interior", "exterior"));
+        cbFiltroTipo.setItems(FXCollections.observableArrayList("Todos", Poda.TIPO, Riego.TIPO));
 
-        cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarTipo());
+        cbTipo.valueProperty().addListener((obs, a, b) -> actualizarTipo());
+        cbFiltroTipo.valueProperty().addListener((obs, a, b) -> filtrarTabla());
 
         txtCodeSoli.textProperty().addListener((obs, a, b) -> actualizarBotonRegistrar());
         txtNameSoli.textProperty().addListener((obs, a, b) -> actualizarBotonRegistrar());
         txtMailSoli.textProperty().addListener((obs, a, b) -> actualizarBotonRegistrar());
+        txtBuscar.textProperty().addListener((obs, a, b) -> filtrarTabla());
 
         colCode.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCodigo()));
         colTipo.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getTipo()));
@@ -111,11 +116,13 @@ public class MainController {
 
         tvTabla.setPlaceholder(new Label("No hay ordenes de jardineria para mostrar"));
 
+        cbFiltroTipo.setValue("Todos");
         cbEstado.setDisable(true);
 
         limpiarFormulario();
         cargarTabla();
     }
+
 
 
     public void onTipo(ActionEvent actionEvent) {
@@ -212,6 +219,10 @@ public class MainController {
         } catch (NullPointerException | NumberFormatException e) {
             throw new IllegalArgumentException(mensaje);
         }
+    }
+
+    private void filtrarTabla() {
+
     }
 
     private void limpiarFormulario() {
