@@ -17,7 +17,7 @@
 <?import javafx.scene.text.Font?>
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0"
-      prefWidth="1280.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1"
+      prefWidth="1280.0" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="cl.duoc.eft.verdeurbano.controller.MainController">
     <opaqueInsets>
         <Insets bottom="25.0" left="25.0" right="25.0" top="25.0"/>
@@ -95,8 +95,8 @@
                     <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
                 </VBox.margin>
             </Label>
-            <HBox prefHeight="247.0" prefWidth="340.0">
-                <GridPane prefHeight="230.0" prefWidth="340.0">
+            <HBox prefHeight="200.0" prefWidth="343.0">
+                <GridPane prefHeight="0.0" prefWidth="340.0">
                     <columnConstraints>
                         <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="233.60000000000002"
                                            minWidth="10.0" prefWidth="122.80000000000001"/>
@@ -104,7 +104,6 @@
                                            minWidth="0.0" prefWidth="219.59999999999997"/>
                     </columnConstraints>
                     <rowConstraints>
-                        <RowConstraints maxHeight="40.0" minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES"/>
                         <RowConstraints maxHeight="40.0" minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES"/>
                         <RowConstraints maxHeight="40.0" minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES"/>
                         <RowConstraints maxHeight="40.0" minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES"/>
@@ -167,26 +166,13 @@
                             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
                         </GridPane.margin>
                     </ComboBox>
-                    <Label text="Estado" GridPane.rowIndex="5">
-                        <font>
-                            <Font size="14.0"/>
-                        </font>
-                    </Label>
-                    <ComboBox fx:id="cbEstado" prefHeight="25.0" prefWidth="198.0" promptText="Seleccione..."
-                              GridPane.columnIndex="1" GridPane.rowIndex="5">
-                        <GridPane.margin>
-                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
-                        </GridPane.margin>
-                        <padding>
-                            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
-                        </padding>
-                    </ComboBox>
                 </GridPane>
             </HBox>
             <HBox prefHeight="122.0" prefWidth="343.0">
                 <TitledPane fx:id="paneRiego" animated="false" prefHeight="113.0" prefWidth="343.0"
                             style="-fx-background-color: #2E74B5;" text="Riego">
-                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="106.0" prefWidth="342.0">
+                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="106.0" prefWidth="342.0"
+                                style="-fx-background-color: #DEEAF6;">
                         <GridPane layoutX="1.0" layoutY="-1.0" prefHeight="85.0" prefWidth="339.0"
                                   style="-fx-background-color: #DEEAF6;">
                             <columnConstraints>
@@ -221,8 +207,10 @@
                 </TitledPane>
             </HBox>
             <HBox prefHeight="117.0" prefWidth="343.0">
-                <TitledPane fx:id="panePoda" animated="false" prefHeight="557.0" prefWidth="343.0" text="Poda">
-                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="342.0">
+                <TitledPane fx:id="panePoda" animated="false" prefHeight="557.0" prefWidth="343.0"
+                            style="-fx-background-color: #2E74B5;" text="Poda">
+                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="342.0"
+                                style="-fx-background-color: #DEEAF6;">
                         <GridPane layoutY="-1.0" prefHeight="85.0" prefWidth="342.0"
                                   style="-fx-background-color: #DEEAF6;">
                             <columnConstraints>
@@ -274,7 +262,35 @@
                 </Button>
             </HBox>
         </VBox>
-        <VBox prefHeight="690.0" prefWidth="915.0">
+        <VBox prefHeight="690.0" prefWidth="915.0" style="-fx-background-color: #DEEAF6;">
+            <HBox prefHeight="100.0" prefWidth="200.0">
+                <Label text="Buscar por codigo:">
+                    <font>
+                        <Font size="14.0"/>
+                    </font>
+                    <HBox.margin>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="10.0"/>
+                    </HBox.margin>
+                </Label>
+                <TextField fx:id="txtBuscar" promptText="Ej: ENT-001 o JAR-001">
+                    <HBox.margin>
+                        <Insets bottom="5.0" right="10.0" top="8.0"/>
+                    </HBox.margin>
+                </TextField>
+                <Label text="Buscar por tipo de orden:">
+                    <HBox.margin>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="10.0"/>
+                    </HBox.margin>
+                    <font>
+                        <Font size="14.0"/>
+                    </font>
+                </Label>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="150.0" promptText="Seleccione un tipo...">
+                    <HBox.margin>
+                        <Insets bottom="5.0" right="10.0" top="8.0"/>
+                    </HBox.margin>
+                </ComboBox>
+            </HBox>
             <TableView fx:id="tvTabla" prefHeight="656.0" prefWidth="906.0">
                 <columns>
                     <TableColumn fx:id="colCode" prefWidth="75.0" text="Codigo"/>
@@ -295,7 +311,7 @@
             </TableView>
             <HBox prefHeight="34.0" prefWidth="612.0">
                 <VBox.margin>
-                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                    <Insets bottom="5.0" top="5.0"/>
                 </VBox.margin>
                 <Button fx:id="btnEdit" mnemonicParsing="false" onAction="#onEdit" text="Editar">
                     <HBox.margin>
@@ -305,6 +321,11 @@
                 <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" text="Eliminar">
                     <HBox.margin>
                         <Insets bottom="5.0" left="10.0" right="10.0" top="5.0"/>
+                    </HBox.margin>
+                </Button>
+                <Button fx:id="btnEstado" mnemonicParsing="false" onAction="#onEstado" text="Avanzar estado">
+                    <HBox.margin>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
                     </HBox.margin>
                 </Button>
             </HBox>

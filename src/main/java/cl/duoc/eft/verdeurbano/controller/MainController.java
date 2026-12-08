@@ -20,14 +20,15 @@ public class MainController {
     public TextField txtCodeSoli;
     public TextField txtNameSoli;
     public TextField txtMailSoli;
+    public TextField txtBuscar;
 
     // ComboBoxes
     public ComboBox<Solicitante> cbSolicitante;
     public ComboBox<String> cbTipo;
-    public ComboBox<Estado> cbEstado;
     public ComboBox<String> cbAltura;
     public ComboBox<String> cbSistema;
     public ComboBox<String> cbSector;
+    public ComboBox<String> cbFiltroTipo;
 
     // TitledPanes
     public TitledPane panePoda;
@@ -38,6 +39,7 @@ public class MainController {
     public Button btnCancelar;
     public Button btnEdit;
     public Button btnEliminar;
+    public Button btnEstado;
 
     // Tabla
     public TableView<OrdenJardineria> tvTabla;
@@ -67,16 +69,18 @@ public class MainController {
     public void initialize() {
         cbTipo.setItems(FXCollections.observableArrayList(Poda.TIPO, Riego.TIPO));
         cbSolicitante.valueProperty().addListener((obs, a, b) -> actualizarBotonRegistrar());
-        cbEstado.setItems(FXCollections.observableArrayList(Estado.values()));
         cbAltura.setItems(FXCollections.observableArrayList("baja", "alta"));
         cbSistema.setItems(FXCollections.observableArrayList("goteo", "aspersion"));
         cbSector.setItems(FXCollections.observableArrayList("interior", "exterior"));
+        cbFiltroTipo.setItems(FXCollections.observableArrayList("Todos", Poda.TIPO, Riego.TIPO));
 
-        cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarTipo());
+        cbTipo.valueProperty().addListener((obs, a, b) -> actualizarTipo());
+        cbFiltroTipo.valueProperty().addListener((obs, a, b) -> filtrarTabla());
 
         txtCodeSoli.textProperty().addListener((obs, a, b) -> actualizarBotonRegistrar());
         txtNameSoli.textProperty().addListener((obs, a, b) -> actualizarBotonRegistrar());
         txtMailSoli.textProperty().addListener((obs, a, b) -> actualizarBotonRegistrar());
+        txtBuscar.textProperty().addListener((obs, a, b) -> filtrarTabla());
 
         colCode.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCodigo()));
         colTipo.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getTipo()));
@@ -110,11 +114,12 @@ public class MainController {
 
         tvTabla.setPlaceholder(new Label("No hay ordenes de jardineria para mostrar"));
 
-        cbEstado.setDisable(true);
+        cbFiltroTipo.setValue("Todos");
 
         limpiarFormulario();
         cargarTabla();
     }
+
 
 
     public void onTipo(ActionEvent actionEvent) {
@@ -153,7 +158,7 @@ public class MainController {
     }
 
     @FXML
-    public void onAvanzarEstado(ActionEvent actionEvent) {
+    public void onEstado(ActionEvent actionEvent) {
         OrdenJardineria orden = tvTabla.getSelectionModel().getSelectedItem();
         if (orden == null) {
             mostrarMensaje("Seleccione una solicitud.");
@@ -213,6 +218,10 @@ public class MainController {
         }
     }
 
+    private void filtrarTabla() {
+
+    }
+
     private void limpiarFormulario() {
         soli = null;
         orden = null;
@@ -227,7 +236,6 @@ public class MainController {
         txtDesc.clear();
         txtVisitas.clear();
         cbTipo.setValue(null);
-        cbEstado.setValue(Estado.PENDIENTE);
         txtPlantas.clear();
         cbAltura.setValue(null);
         cbSistema.setValue(null);
@@ -296,4 +304,5 @@ public class MainController {
         cbSistema.setDisable(!esRiego);
         cbSector.setDisable(!esRiego);
     }
+
 }
