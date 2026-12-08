@@ -19,7 +19,8 @@ public class MySqlDao implements OrdenJardineriaDao{
         }
     }
 
-    private Estado textoBdEstado(String texto){
+    private Estado textoBdEstado(String texto) throws PersistenciaException{
+
         String normalizado = texto.trim().toUpperCase().replace(" ","_");
         return Estado.valueOf(normalizado);
     }
@@ -92,7 +93,7 @@ public class MySqlDao implements OrdenJardineriaDao{
             ps.setString(1,item.getCodigo());
             ps.setString(3, item.getDescripcion());
             ps.setInt(4, item.getCantVisitas());
-            ps.setString(5, item.getEstado().name());
+            ps.setString(5, estadoTextobd(item.getEstado()));
             ps.setString(6, item.getSolicitante().getCodigo());
 
             if(item instanceof Poda){
@@ -134,7 +135,7 @@ public class MySqlDao implements OrdenJardineriaDao{
              PreparedStatement ps = cn.prepareStatement(sql)){
              ps.setString(2,item.getDescripcion());
              ps.setInt(3, item.getCantVisitas());
-             ps.setString(4, item.getEstado().name());
+             ps.setString(4, estadoTextobd(item.getEstado()));
              ps.setString(5, item.getSolicitante().getCodigo());
 
              if (item instanceof Poda){
@@ -202,7 +203,11 @@ public class MySqlDao implements OrdenJardineriaDao{
             ps.setString(2, solicitante.getNombre());
             ps.setString(3, solicitante.getCorreo());
 
-            ps.executeUpdate();
+            int filas = ps.executeUpdate();
+            if(filas==0){
+                throw new PersistenciaException("No se puede registrar solicitante");
+            }
+
         } catch (SQLException e) {
             throw new PersistenciaException("Error al registrar solicitante: " + e.getMessage(), e);
         }
@@ -253,6 +258,7 @@ public class MySqlDao implements OrdenJardineriaDao{
 
             ps.setString(1, estadoTextobd(nuevoEstado));
             ps.setString(2, orden.getCodigo());
+
 
             int filas = ps.executeUpdate();
             if (filas == 0) {
