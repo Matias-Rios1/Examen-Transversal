@@ -25,7 +25,6 @@ public class MainController {
     // ComboBoxes
     public ComboBox<Solicitante> cbSolicitante;
     public ComboBox<String> cbTipo;
-    public ComboBox<Estado> cbEstado;
     public ComboBox<String> cbAltura;
     public ComboBox<String> cbSistema;
     public ComboBox<String> cbSector;
@@ -70,7 +69,6 @@ public class MainController {
     public void initialize() {
         cbTipo.setItems(FXCollections.observableArrayList(Poda.TIPO, Riego.TIPO));
         cbSolicitante.valueProperty().addListener((obs, a, b) -> actualizarBotonRegistrar());
-        cbEstado.setItems(FXCollections.observableArrayList(Estado.values()));
         cbAltura.setItems(FXCollections.observableArrayList("baja", "alta"));
         cbSistema.setItems(FXCollections.observableArrayList("goteo", "aspersion"));
         cbSector.setItems(FXCollections.observableArrayList("interior", "exterior"));
@@ -117,7 +115,6 @@ public class MainController {
         tvTabla.setPlaceholder(new Label("No hay ordenes de jardineria para mostrar"));
 
         cbFiltroTipo.setValue("Todos");
-        cbEstado.setDisable(true);
 
         limpiarFormulario();
         cargarTabla();
@@ -239,7 +236,6 @@ public class MainController {
         txtDesc.clear();
         txtVisitas.clear();
         cbTipo.setValue(null);
-        cbEstado.setValue(Estado.PENDIENTE);
         txtPlantas.clear();
         cbAltura.setValue(null);
         cbSistema.setValue(null);
