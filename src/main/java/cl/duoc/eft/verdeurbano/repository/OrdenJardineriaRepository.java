@@ -23,6 +23,9 @@ public class OrdenJardineriaRepository {
         return dao.listar();
     }
     public void registrarOrden(OrdenJardineria orden) throws PersistenciaException {
+        if(orden !=null && buscar(orden.getCodigo()) !=null){
+            throw new PersistenciaException("Ya existe una orden con el codigo "+orden.getCodigo());
+        }
         dao.Registrar(orden);
     }
 
@@ -68,12 +71,13 @@ public class OrdenJardineriaRepository {
                     || (tipoFiltro.equalsIgnoreCase("Poda") && orden instanceof Poda)
                     || (tipoFiltro.equalsIgnoreCase("Riego") && orden instanceof Riego);
 
-            boolean coincideTexto = criterio.isEmpty()
-                    || orden.getCodigo().toLowerCase().contains(criterio)
-                    || orden.getDescripcion().toLowerCase().contains(criterio)
-                    || orden.getSolicitante().getCodigo().toLowerCase().contains(criterio)
-                    || orden.getSolicitante().getNombre().toLowerCase().contains(criterio);
+            String codOrden = (orden.getCodigo() != null) ? orden.getCodigo().toLowerCase() : "";
+            String nomSol = (orden.getSolicitante() != null && orden.getSolicitante().getNombre() != null)
+                    ? orden.getSolicitante().getNombre().toLowerCase() : "";
 
+            boolean coincideTexto = criterio.isEmpty()
+                    || codOrden.contains(criterio)
+                    || nomSol.contains(criterio);
             if (coincideTipo && coincideTexto) {
                 filtradas.add(orden);
             }
