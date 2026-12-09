@@ -1,5 +1,6 @@
 package cl.duoc.eft.verdeurbano.controller;
 
+import cl.duoc.eft.verdeurbano.repository.OrdenJardineriaRepository;
 import javafx.collections.FXCollections;
 import cl.duoc.eft.verdeurbano.model.*;
 import cl.duoc.eft.verdeurbano.dao.*;
@@ -10,6 +11,7 @@ import javafx.fxml.FXML;
 
 import java.text.NumberFormat;
 import java.util.Locale;
+import java.util.Optional;
 
 public class MainController {
     // TextFields
@@ -63,7 +65,14 @@ public class MainController {
     private OrdenJardineria orden;
     private Solicitante soli;
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
-    private final OrdenJardineriaDao dao = new MySqlDao();
+
+    private final OrdenJardineriaRepository repository;
+    public MainController(OrdenJardineriaRepository repository){
+        this.repository=repository;
+    }
+
+
+
 
     @FXML
     public void initialize() {
@@ -131,29 +140,99 @@ public class MainController {
             Solicitante solicitante = obtenerSolicitante();
             OrdenJardineria nueva = crearOrden(solicitante);
 
-            if (cbSolicitante.getValue() == null) {
-                dao.RegistrarSolicitante(solicitante);
-            }
-            dao.Registrar(nueva);
 
-            mostrarMensaje("Solicitud registrada correctamente.");
+            if (orden == null) {
+                if (cbSolicitante.getValue() == null) {
+                    repository.registrarSolicitante(solicitante);
+                }
+                repository.registrarOrden(nueva);
+                mostrarMensaje("Solicitud registrada correctamente.");
+            } else {
+                nueva.setEstado(orden.getEstado());
+                repository.editarOrden(nueva);
+                mostrarMensaje("Solicitud actualizada correctamente.");
+            }
+
             limpiarFormulario();
             cargarTabla();
-
         } catch (IllegalArgumentException | PersistenciaException e) {
             mostrarMensaje(e.getMessage());
         }
     }
 
     public void onCancelar(ActionEvent actionEvent) {
+        limpiarFormulario();
+        mostrarMensaje("Operación cancelada.");
 
     }
 
     public void onEdit(ActionEvent actionEvent) {
+        OrdenJardineria seleccionada = tvTabla.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarMensaje("Seleccione una solicitud para editar.");
+            return;
+        }
+        if (seleccionada.getEstado() == Estado.FINALIZADA) {
+            mostrarMensaje("Una solicitud finalizada no puede editarse.");
+            return;
+        }
+
+        orden = seleccionada;
+        txtCode.setText(seleccionada.getCodigo());
+        txtCode.setDisable(true);
+        txtDesc.setText(seleccionada.getDescripcion());
+        txtVisitas.setText(String.valueOf(seleccionada.getCantVisitas()));
+
+        for (Solicitante s : cbSolicitante.getItems()) {
+            if (s.getCodigo().equalsIgnoreCase(seleccionada.getSolicitante().getCodigo())) {
+                cbSolicitante.setValue(s);
+                break;
+            }
+        }
+
+        cbTipo.setValue(seleccionada.getTipo());
+        if (seleccionada instanceof Poda ) {
+            Poda poda= (Poda) seleccionada;
+            txtPlantas.setText(String.valueOf(poda.getPlantas()));
+            cbAltura.setValue(poda.getAltura());
+        } else if (seleccionada instanceof Riego ) {
+            Riego riego=(Riego) seleccionada;
+            cbSistema.setValue(riego.getSistema());
+            cbSector.setValue(riego.getSector());
+        }
+
+        btnRegistrar.setText("Guardar cambios");
+        actualizarBotonRegistrar();
+        mostrarMensaje("Editando solicitud " + seleccionada.getCodigo() + ".");
 
     }
 
     public void onEliminar(ActionEvent actionEvent) {
+        OrdenJardineria seleccionada = tvTabla.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarMensaje("Seleccione una solicitud para eliminar.");
+            return;
+        }
+        if (seleccionada.getEstado() == Estado.FINALIZADA) {
+            mostrarMensaje("Una solicitud finalizada no puede eliminarse.");
+            return;
+        }
+
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle("Confirmar eliminación");
+        alerta.setHeaderText(null);
+        alerta.setContentText("¿Desea eliminar la solicitud " + seleccionada.getCodigo() + "?");
+
+        Optional<ButtonType> resultado = alerta.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            try {
+                repository.eliminarOrden(seleccionada);
+                cargarTabla();
+                mostrarMensaje("Solicitud eliminada correctamente.");
+            } catch (PersistenciaException e) {
+                mostrarMensaje(e.getMessage());
+            }
+        }
 
     }
 
@@ -219,6 +298,13 @@ public class MainController {
     }
 
     private void filtrarTabla() {
+        try {
+            tvTabla.setItems(FXCollections.observableArrayList(
+                    repository.buscar(txtBuscar.getText(), cbFiltroTipo.getValue())
+            ));
+        } catch (PersistenciaException e) {
+            mostrarError("Error al buscar: " + e.getMessage());
+        }
 
     }
 
@@ -252,7 +338,7 @@ public class MainController {
             return;
         }
         try {
-            tvTabla.setItems(FXCollections.observableArrayList(dao.listar()));
+            tvTabla.setItems(FXCollections.observableArrayList(repository.listarOdenes()));
         } catch (PersistenciaException e) {
             tvTabla.getItems().clear();
             mostrarError("Error al leer la información: " + e.getMessage());
@@ -273,7 +359,7 @@ public class MainController {
 
     private void cargarSolicitantes() {
         try {
-            cbSolicitante.setItems(FXCollections.observableArrayList(dao.listarSolicitante()));
+            cbSolicitante.setItems(FXCollections.observableArrayList(repository.listarSolicitantes()));
         } catch (PersistenciaException e) {
             cbSolicitante.getItems().clear();
             mostrarError("Error al leer los solicitantes: " + e.getMessage());
