@@ -7,7 +7,6 @@ import cl.duoc.eft.verdeurbano.dao.*;
 import javafx.event.ActionEvent;
 import javafx.beans.property.*;
 import javafx.scene.control.*;
-import javafx.fxml.FXML;
 
 import java.text.NumberFormat;
 import java.util.Locale;
@@ -63,7 +62,6 @@ public class MainController {
     public Label lblMensaje;
 
     private OrdenJardineria orden;
-    private Solicitante soli;
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
     private final OrdenJardineriaRepository repository;
@@ -71,10 +69,6 @@ public class MainController {
         this.repository=repository;
     }
 
-
-
-
-    @FXML
     public void initialize() {
         cbTipo.setItems(FXCollections.observableArrayList(Poda.TIPO, Riego.TIPO));
         cbSolicitante.valueProperty().addListener((obs, a, b) -> actualizarBotonRegistrar());
@@ -128,8 +122,6 @@ public class MainController {
         limpiarFormulario();
         cargarTabla();
     }
-
-
 
     public void onTipo(ActionEvent actionEvent) {
 
@@ -236,23 +228,19 @@ public class MainController {
 
     }
 
-    @FXML
     public void onEstado(ActionEvent actionEvent) {
-        OrdenJardineria orden = tvTabla.getSelectionModel().getSelectedItem();
-        if (orden == null) {
+        OrdenJardineria seleccionada = tvTabla.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
             mostrarMensaje("Seleccione una solicitud.");
             return;
         }
-        if (orden.getEstado() == Estado.FINALIZADA) {
-            mostrarMensaje("Una solicitud finalizada no puede modificarse.");
-            return;
+        try {
+            repository.avanzarEstado(seleccionada);
+            mostrarMensaje("Estado actualizado a " + seleccionada.getEstado() + ".");
+            cargarTabla();
+        } catch (PersistenciaException e) {
+            mostrarMensaje(e.getMessage());
         }
-        if (orden.getEstado() == Estado.PENDIENTE) {
-            orden.setEstado(Estado.EN_PROCESO);
-        } else {
-            orden.setEstado(Estado.FINALIZADA);
-        }
-        tvTabla.refresh();
     }
 
     private Solicitante obtenerSolicitante() {
@@ -309,7 +297,6 @@ public class MainController {
     }
 
     private void limpiarFormulario() {
-        soli = null;
         orden = null;
 
         txtCodeSoli.clear();
@@ -333,16 +320,7 @@ public class MainController {
     }
 
     private void cargarTabla() {
-        if (!hayDao()) {
-            tvTabla.getItems().clear();
-            return;
-        }
-        try {
-            tvTabla.setItems(FXCollections.observableArrayList(repository.listarOdenes()));
-        } catch (PersistenciaException e) {
-            tvTabla.getItems().clear();
-            mostrarError("Error al leer la información: " + e.getMessage());
-        }
+        filtrarTabla();
     }
 
     private boolean haySolicitante() {
@@ -372,10 +350,6 @@ public class MainController {
 
     private void mostrarMensaje(String mensaje) {
         lblMensaje.setText(mensaje);
-    }
-
-    private boolean hayDao() {
-        return true;
     }
 
     public void actualizarTipo() {

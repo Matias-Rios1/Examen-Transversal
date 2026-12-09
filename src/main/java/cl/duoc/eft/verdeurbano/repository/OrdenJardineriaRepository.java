@@ -19,9 +19,11 @@ public class OrdenJardineriaRepository {
         }
         this.dao=dao;
     }
-    public List<OrdenJardineria> listarOdenes() throws PersistenciaException{
+
+    public List<OrdenJardineria> listarOrdenes() throws PersistenciaException{
         return dao.listar();
     }
+
     public void registrarOrden(OrdenJardineria orden) throws PersistenciaException {
         if(orden !=null && buscar(orden.getCodigo()) !=null){
             throw new PersistenciaException("Ya existe una orden con el codigo "+orden.getCodigo());
@@ -48,6 +50,7 @@ public class OrdenJardineriaRepository {
     public List<Solicitante> listarSolicitantes() throws PersistenciaException {
         return dao.listarSolicitante();
     }
+
     public OrdenJardineria buscar(String codigo) throws PersistenciaException {
         if (codigo == null || codigo.trim().isEmpty()) {
             return null;
@@ -59,7 +62,6 @@ public class OrdenJardineriaRepository {
         }
         return null;
     }
-
 
     public List<OrdenJardineria> buscar(String texto, String tipo) throws PersistenciaException {
         List<OrdenJardineria> filtradas = new ArrayList<>();
