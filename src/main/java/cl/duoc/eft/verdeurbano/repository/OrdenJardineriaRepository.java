@@ -9,6 +9,7 @@ import cl.duoc.eft.verdeurbano.model.Solicitante;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class OrdenJardineriaRepository {
     private final OrdenJardineriaDao dao;
@@ -69,17 +70,13 @@ public class OrdenJardineriaRepository {
         String tipoFiltro = (tipo == null) ? "Todos" : tipo.trim();
 
         for (OrdenJardineria orden : dao.listar()) {
-            boolean coincideTipo = tipoFiltro.equalsIgnoreCase("Todos")
-                    || (tipoFiltro.equalsIgnoreCase("Poda") && orden instanceof Poda)
-                    || (tipoFiltro.equalsIgnoreCase("Riego") && orden instanceof Riego);
+            boolean coincideTipo = tipoFiltro.equalsIgnoreCase("Todos") || (tipoFiltro.equalsIgnoreCase("Poda") && orden instanceof Poda) || (tipoFiltro.equalsIgnoreCase("Riego") && orden instanceof Riego);
 
             String codOrden = (orden.getCodigo() != null) ? orden.getCodigo().toLowerCase() : "";
-            String nomSol = (orden.getSolicitante() != null && orden.getSolicitante().getNombre() != null)
-                    ? orden.getSolicitante().getNombre().toLowerCase() : "";
+            String codSol = (orden.getSolicitante() != null) ? orden.getSolicitante().getCodigo().toLowerCase() : "";
 
-            boolean coincideTexto = criterio.isEmpty()
-                    || codOrden.contains(criterio)
-                    || nomSol.contains(criterio);
+            boolean coincideTexto = criterio.isEmpty() || codOrden.contains(criterio) || codSol.contains(criterio);
+
             if (coincideTipo && coincideTexto) {
                 filtradas.add(orden);
             }
