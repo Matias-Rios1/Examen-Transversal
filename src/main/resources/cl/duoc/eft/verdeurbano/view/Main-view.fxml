@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0"
+      prefWidth="1280.0" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.eft.verdeurbano.controller.MainController">
+    <opaqueInsets>
+        <Insets bottom="25.0" left="25.0" right="25.0" top="25.0"/>
+    </opaqueInsets>
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+    </padding>
+    <HBox prefHeight="15.0" prefWidth="1259.0" style="-fx-background-color: #1F4E79;">
+        <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="31.0" prefWidth="512.0"
+               text="Sistema de Gestion de Servicio de Jardineria" textFill="WHITE">
+            <font>
+                <Font name="Arial Bold" size="18.0"/>
+            </font>
+            <padding>
+                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+            </padding>
+            <HBox.margin>
+                <Insets/>
+            </HBox.margin>
+        </Label>
+    </HBox>
+    <HBox prefHeight="689.0" prefWidth="1003.0">
+        <VBox prefHeight="440.0" prefWidth="343.0" style="-fx-background-color: #DEEAF6;">
+            <Label alignment="CENTER" prefHeight="20.0" prefWidth="616.0" style="-fx-background-color: #2E74B5;"
+                   text="Datos del Solicitante" textFill="WHITE">
+                <font>
+                    <Font name="Arial Bold" size="16.0"/>
+                </font>
+                <VBox.margin>
+                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                </VBox.margin>
+            </Label>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+                <GridPane prefHeight="100.0" prefWidth="346.0">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                    </rowConstraints>
+                    <HBox.margin>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                    </HBox.margin>
+                    <Label text="Codigo Solicitante">
+                        <font>
+                            <Font size="14.0"/>
+                        </font>
+                    </Label>
+                    <Label text="Nombre Solicitante" GridPane.rowIndex="1">
+                        <font>
+                            <Font size="14.0"/>
+                        </font>
+                    </Label>
+                    <Label text="Correo Solicitante" GridPane.rowIndex="2">
+                        <font>
+                            <Font size="14.0"/>
+                        </font>
+                    </Label>
+                    <TextField fx:id="txtCodeSoli" promptText="Ej: ENT-001" GridPane.columnIndex="1"/>
+                    <TextField fx:id="txtNameSoli" promptText="Ej: Maria Mendez" GridPane.columnIndex="1"
+                               GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtMailSoli" promptText="Ej: mar.men@example.cl" GridPane.columnIndex="1"
+                               GridPane.rowIndex="2"/>
+                </GridPane>
+            </HBox>
+            <Label alignment="CENTER" prefHeight="20.0" prefWidth="450.0" style="-fx-background-color: #2E74B5;"
+                   text="Datos de la Orden" textFill="WHITE">
+                <font>
+                    <Font name="Arial Bold" size="16.0"/>
+                </font>
+                <VBox.margin>
+                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                </VBox.margin>
+            </Label>
+            <HBox prefHeight="200.0" prefWidth="343.0">
+                <GridPane prefHeight="0.0" prefWidth="340.0">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="233.60000000000002"
+                                           minWidth="10.0" prefWidth="122.80000000000001"/>
+                        <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="265.599951171875"
+                                           minWidth="0.0" prefWidth="219.59999999999997"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints maxHeight="40.0" minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES"/>
+                        <RowConstraints maxHeight="40.0" minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES"/>
+                        <RowConstraints maxHeight="40.0" minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES"/>
+                        <RowConstraints maxHeight="40.0" minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES"/>
+                        <RowConstraints maxHeight="40.0" minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES"/>
+                    </rowConstraints>
+                    <Label text="Codigo" GridPane.rowIndex="1">
+                        <font>
+                            <Font size="14.0"/>
+                        </font>
+                    </Label>
+                    <TextField fx:id="txtCode" promptText="Ej: JAR-001" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <GridPane.margin>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                        </GridPane.margin>
+                    </TextField>
+
+                    <Label alignment="CENTER" contentDisplay="CENTER" text="Tipo de jardin" GridPane.rowIndex="2">
+                        <font>
+                            <Font size="14.0"/>
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="cbTipo" onAction="#onTipo" prefHeight="26.0" prefWidth="301.0"
+                              promptText="Seleccione..." GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <GridPane.margin>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                        </GridPane.margin>
+                    </ComboBox>
+
+                    <Label text="Descripcion" GridPane.rowIndex="3">
+                        <font>
+                            <Font size="14.0"/>
+                        </font>
+                    </Label>
+                    <TextField fx:id="txtDesc" prefHeight="61.0" prefWidth="220.0" GridPane.columnIndex="1"
+                               GridPane.rowIndex="3">
+                        <GridPane.margin>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                        </GridPane.margin>
+                    </TextField>
+
+                    <Label text="Cantidad de visitas" GridPane.rowIndex="4">
+                        <font>
+                            <Font size="14.0"/>
+                        </font>
+                    </Label>
+                    <TextField fx:id="txtVisitas" promptText="Ej: 1" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                        <GridPane.margin>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                        </GridPane.margin>
+                    </TextField>
+                    <Label text="Solicitante">
+                        <font>
+                            <Font size="14.0"/>
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="cbSolicitante" prefHeight="26.0" prefWidth="255.0" promptText="Seleccione"
+                              GridPane.columnIndex="1">
+                        <GridPane.margin>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                        </GridPane.margin>
+                    </ComboBox>
+                </GridPane>
+            </HBox>
+            <HBox prefHeight="122.0" prefWidth="343.0">
+                <TitledPane fx:id="paneRiego" animated="false" prefHeight="113.0" prefWidth="343.0"
+                            style="-fx-background-color: #2E74B5;" text="Riego">
+                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="106.0" prefWidth="342.0"
+                                style="-fx-background-color: #DEEAF6;">
+                        <GridPane layoutX="1.0" layoutY="-1.0" prefHeight="85.0" prefWidth="339.0"
+                                  style="-fx-background-color: #DEEAF6;">
+                            <columnConstraints>
+                                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="158.60000610351562"
+                                                   minWidth="10.0" prefWidth="122.33332824707033"/>
+                                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="207.6666717529297"
+                                                   minWidth="10.0" prefWidth="207.6666717529297"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                            </rowConstraints>
+                            <padding>
+                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                            </padding>
+                            <Label text="Sistema"/>
+                            <Label text="Sector" GridPane.rowIndex="1"/>
+                            <ComboBox fx:id="cbSistema" prefHeight="26.0" prefWidth="271.0" promptText="Seleccione..."
+                                      GridPane.columnIndex="1">
+                                <GridPane.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                                </GridPane.margin>
+                            </ComboBox>
+                            <ComboBox fx:id="cbSector" prefHeight="26.0" prefWidth="320.0" promptText="Seleccione..."
+                                      GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <GridPane.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                                </GridPane.margin>
+                            </ComboBox>
+                        </GridPane>
+                    </AnchorPane>
+                </TitledPane>
+            </HBox>
+            <HBox prefHeight="117.0" prefWidth="343.0">
+                <TitledPane fx:id="panePoda" animated="false" prefHeight="557.0" prefWidth="343.0"
+                            style="-fx-background-color: #2E74B5;" text="Poda">
+                    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="342.0"
+                                style="-fx-background-color: #DEEAF6;">
+                        <GridPane layoutY="-1.0" prefHeight="85.0" prefWidth="342.0"
+                                  style="-fx-background-color: #DEEAF6;">
+                            <columnConstraints>
+                                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="159.6000213623047"
+                                                   minWidth="10.0" prefWidth="129.7333221435547"/>
+                                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="202.2666778564453"
+                                                   minWidth="10.0" prefWidth="202.2666778564453"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                            </rowConstraints>
+                            <padding>
+                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                            </padding>
+                            <Label text="Plantas"/>
+                            <Label text="Altura" GridPane.rowIndex="1"/>
+                            <TextField fx:id="txtPlantas" promptText="Ej: 1" GridPane.columnIndex="1">
+                                <GridPane.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                                </GridPane.margin>
+                            </TextField>
+                            <ComboBox fx:id="cbAltura" prefHeight="26.0" prefWidth="218.0" promptText="Seleccione..."
+                                      GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <GridPane.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                                </GridPane.margin>
+                            </ComboBox>
+                        </GridPane>
+                    </AnchorPane>
+                </TitledPane>
+            </HBox>
+            <HBox prefHeight="42.0" prefWidth="329.0">
+                <VBox.margin>
+                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                </VBox.margin>
+                <padding>
+                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                </padding>
+                <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#onRegistrar" text="Registrar">
+                    <HBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                    </HBox.margin>
+                </Button>
+                <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#onCancelar" text="Cancelar">
+                    <HBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                    </HBox.margin>
+                </Button>
+            </HBox>
+        </VBox>
+        <VBox prefHeight="690.0" prefWidth="915.0" style="-fx-background-color: #DEEAF6;">
+            <HBox prefHeight="100.0" prefWidth="200.0">
+                <Label text="Buscar por codigo:">
+                    <font>
+                        <Font size="14.0"/>
+                    </font>
+                    <HBox.margin>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="10.0"/>
+                    </HBox.margin>
+                </Label>
+                <TextField fx:id="txtBuscar" promptText="Ej: ENT-001 o JAR-001">
+                    <HBox.margin>
+                        <Insets bottom="5.0" right="10.0" top="8.0"/>
+                    </HBox.margin>
+                </TextField>
+                <Label text="Buscar por tipo de orden:">
+                    <HBox.margin>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="10.0"/>
+                    </HBox.margin>
+                    <font>
+                        <Font size="14.0"/>
+                    </font>
+                </Label>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="150.0" promptText="Seleccione un tipo...">
+                    <HBox.margin>
+                        <Insets bottom="5.0" right="10.0" top="8.0"/>
+                    </HBox.margin>
+                </ComboBox>
+            </HBox>
+            <TableView fx:id="tvTabla" prefHeight="656.0" prefWidth="906.0">
+                <columns>
+                    <TableColumn fx:id="colCode" prefWidth="75.0" text="Codigo"/>
+                    <TableColumn fx:id="colTipo" prefWidth="50.199951171875" text="Tipo"/>
+                    <TableColumn fx:id="colDesc" prefWidth="218.59991455078125" text="Descripcion"/>
+                    <TableColumn fx:id="colVisitas" prefWidth="60.60003662109375" text="Visitas"/>
+                    <TableColumn fx:id="colEstado" prefWidth="79.0" text="Estado"/>
+                    <TableColumn fx:id="colCodeSoli" prefWidth="86.39996337890625" text="Solicitante"/>
+                    <TableColumn fx:id="colValor" prefWidth="67.39996337890625" text="Valor"/>
+                    <TableColumn fx:id="colPlantas" prefWidth="53.800048828125" text="Plantas"/>
+                    <TableColumn fx:id="colAltura" prefWidth="75.5999755859375" text="Altura"/>
+                    <TableColumn fx:id="colSistema" prefWidth="67.0" text="Sistema"/>
+                    <TableColumn fx:id="colSector" prefWidth="75.9998779296875" text="Sector"/>
+                </columns>
+                <VBox.margin>
+                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                </VBox.margin>
+            </TableView>
+            <HBox prefHeight="34.0" prefWidth="612.0">
+                <VBox.margin>
+                    <Insets bottom="5.0" top="5.0"/>
+                </VBox.margin>
+                <Button fx:id="btnEdit" mnemonicParsing="false" onAction="#onEdit" text="Editar">
+                    <HBox.margin>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0"/>
+                    </HBox.margin>
+                </Button>
+                <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminar" text="Eliminar">
+                    <HBox.margin>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0"/>
+                    </HBox.margin>
+                </Button>
+                <Button fx:id="btnEstado" mnemonicParsing="false" onAction="#onEstado" text="Avanzar estado">
+                    <HBox.margin>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+                    </HBox.margin>
+                </Button>
+            </HBox>
+        </VBox>
+    </HBox>
+    <HBox prefHeight="28.0" prefWidth="1259.0" style="-fx-background-color: #1F4E79;">
+        <VBox.margin>
+            <Insets/>
+        </VBox.margin>
+        <Label fx:id="lblMensaje" prefHeight="18.0" prefWidth="1081.0" textFill="WHITE">
+            <HBox.margin>
+                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0"/>
+            </HBox.margin>
+            <font>
+                <Font name="System Bold" size="14.0"/>
+            </font>
+        </Label>
+    </HBox>
+</VBox>
