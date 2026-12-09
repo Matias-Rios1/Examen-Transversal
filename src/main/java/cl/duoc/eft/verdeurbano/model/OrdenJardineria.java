@@ -50,4 +50,6 @@ public abstract class OrdenJardineria implements Resumible {
     }
 
     public abstract double calcularValor();
+
+    public abstract String getTipo();
 }

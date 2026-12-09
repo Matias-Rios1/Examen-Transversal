@@ -5,6 +5,8 @@ Creamos la clase hija Riego como nos pide el enunciado, esta tambien extiende de
 y tiene dos atributos propios: sistema y sector.
  */
 public final class Riego extends OrdenJardineria{
+    public static final String TIPO = "Riego";
+
     private String sistema;
     private String sector;
 
@@ -61,5 +63,10 @@ public final class Riego extends OrdenJardineria{
                 "Sistema: " + sistema +
                 "Sector: " + sector +
                 getCantVisitas() + " Cantidad de visitas";
+    }
+
+    @Override
+    public String getTipo() {
+        return "Riego";
     }
 }
