@@ -3,6 +3,7 @@ DROP DATABASE IF EXISTS verde_urbano;
 
 -- Primero tenemos que crear la base de datos que usaremos
 CREATE DATABASE IF NOT EXISTS verde_urbano CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+SET default_storage_engine = InnoDB;
 -- Una vez creada la base de datos tenemos que seleccionarla
 USE verde_urbano;
 
